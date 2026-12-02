@@ -181,6 +181,7 @@ footer a:hover{color:#fff}
 .fbig{font-family:"Libre Caslon Text",serif;color:#fff;font-size:26px;line-height:1.3;margin:0 0 18px}
 .fb{border-top:1px solid #3e1658;margin-top:56px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
 .mbar{display:none}
+.burger{display:none}
 
 
 /* comfort finder */
@@ -243,8 +244,8 @@ footer a:hover{color:#fff}
 .prof b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:2px}
 .drawer .btn{margin-top:auto}
 .drawer .dnote{font-size:13px;color:var(--ink-2);text-align:center;margin:10px 0 0}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--purple-d);color:#fff;border-radius:999px;padding:12px 14px 12px 20px;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600;z-index:55;transition:transform .35s cubic-bezier(.3,.7,.3,1);box-shadow:0 12px 30px rgba(37,0,57,.3)}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--purple-d);color:#fff;border-radius:999px;padding:12px 14px 12px 20px;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600;z-index:55;transition:transform .35s cubic-bezier(.3,.7,.3,1),opacity .25s,visibility 0s .35s;box-shadow:0 12px 30px rgba(37,0,57,.3);opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.3,.7,.3,1),opacity .25s}
 .toast button{background:var(--accent);color:var(--purple-d);border:0;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
 button.vl{font:inherit}
 
@@ -314,6 +315,26 @@ button.vl{font:inherit}
  .ig{grid-template-columns:1fr 1fr;gap:10px}
  .toast{bottom:84px;width:max-content;max-width:92vw}
 }
+
+/* mobile menu */
+.mnav{display:none}
+@media(max-width:1060px){
+ .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;color:var(--purple);cursor:pointer;padding:0}
+ .burger .l1,.burger .l2,.burger .l3{transition:transform .25s,opacity .2s;transform-origin:12px 12px}
+ .burger[aria-expanded=true] .l1{transform:translateY(6px) rotate(45deg)}
+ .burger[aria-expanded=true] .l2{opacity:0}
+ .burger[aria-expanded=true] .l3{transform:translateY(-6px) rotate(-45deg)}
+ .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 18px 30px rgba(37,0,57,.12);max-height:0;overflow:hidden;transition:max-height .35s ease;z-index:25}
+ .mnav.open{max-height:calc(100vh - 120px);overflow-y:auto}
+ .mnav a.ml{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line);font-weight:600;font-size:16px;color:var(--purple-d);text-decoration:none}
+ .mnav a.ml:after{content:"";width:7px;height:7px;border-right:2px solid var(--purple);border-top:2px solid var(--purple);transform:rotate(45deg)}
+ .mnav .mcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 20px}
+ .mnav .mcta a{display:flex;align-items:center;justify-content:center;padding:13px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--purple);color:var(--purple)}
+ .mnav .mcta a.p{background:var(--purple);color:#fff}
+ header{position:sticky}
+}
+@media(max-width:700px){input,select,textarea{font-size:16px!important}}
+@media(max-width:1060px){.vl{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.fstep{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -331,7 +352,9 @@ button.vl{font:inherit}
   <nav class="main" aria-label="Main"><a href="#finder">Comfort finder</a><a href="#range">Beds &amp; mattresses</a><a href="#cats">Collections</a><a href="#visit">The showroom</a><a href="#faq">Help</a></nav>
   <button class="vl" type="button" id="vlBtn" aria-label="Open my visit list" aria-controls="drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Visit list <b id="vlCount">0</b></button>
   <a class="btn btn-p" href="#book">Book a visit</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg></button>
  </div>
+ <div class="mnav" id="mnav"><a class="ml" href="#finder">Comfort finder</a><a class="ml" href="#range">Beds &amp; mattresses</a><a class="ml" href="#cats">Collections</a><a class="ml" href="#visit">The showroom</a><a class="ml" href="#book">Book a visit</a><a class="ml" href="#faq">Help &amp; FAQs</a><div class="mcta"><a href="tel:01772755152">Call us</a><a class="p" href="#book">Book a visit</a></div></div>
 </header>
 
 <section class="hero">
@@ -611,6 +634,14 @@ button.vl{font:inherit}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(el){var sib=el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0;el.classList.add('rv');el.style.transitionDelay=Math.min(sib,4)*80+'ms';io.observe(el)});
  } else document.documentElement.classList.remove('js');
+})();
+</script>
+<script>
+(function(){var b=document.querySelector('.burger'),m=document.getElementById('mnav');if(!b||!m)return;
+ function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+ b.onclick=function(){set(!m.classList.contains('open'))};
+ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 })();
 </script>
 </body>
