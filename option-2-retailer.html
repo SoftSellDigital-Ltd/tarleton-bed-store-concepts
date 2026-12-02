@@ -13,7 +13,7 @@
 body{margin:0;font-family:"Open Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:15px}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:none;margin:0;padding:0 clamp(16px,3.2vw,56px)}
+.wrap{max-width:none;margin:0;padding:0 clamp(16px,2vw,28px)}
 h1,h2,h3{margin:0;line-height:1.2;color:var(--purple-d)}
 h2{font-size:clamp(22px,2.4vw,28px);font-weight:800}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s}
@@ -46,21 +46,29 @@ nav.cats a.sale{color:#b0125b}
 nav.cats a.store{margin:6px 0 6px auto;padding:7px 16px;color:#fff;background:var(--purple);border-radius:8px;border:0;align-self:center}
 nav.cats a.store:hover{background:var(--purple-d);color:#fff}
 
-/* hero banner */
-.hero{position:relative;min-height:clamp(480px,62vh,640px);display:flex;align-items:center;color:#fff;background:url(assets/hero-sealy.webp) 62% center/cover;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(37,0,57,.9) 0%,rgba(37,0,57,.72) 30%,rgba(37,0,57,.25) 55%,rgba(37,0,57,0) 70%)}
-.hero .wrap{position:relative;width:100%;padding-top:56px;padding-bottom:56px}
-.hero .c{max-width:560px}
-.hero .k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--purple-d);padding:5px 10px;border-radius:6px;margin-bottom:16px}
-.hero h1{color:#fff;font-size:clamp(34px,4vw,58px);font-weight:800;margin-bottom:16px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.hero p{font-size:18px;margin:0 0 28px;max-width:470px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn-o{border-color:#fff;color:#fff}.hero .btn-o:hover{background:#fff;color:var(--purple)}
-.hero small{display:block;margin-top:18px;font-size:12px;opacity:.85}
-.subbar{background:var(--lilac);border-bottom:1px solid var(--line)}
-.subbanners{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+/* hero: retailer promo grid */
+.hero{padding:16px 0 0}
+.pgrid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;min-height:clamp(460px,58vh,600px)}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;display:flex;color:#fff;isolation:isolate}
+.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.tile:hover>img{transform:scale(1.03)}
+.tile.main{grid-row:1/3;align-items:flex-end;justify-content:flex-end;padding:28px}
+.offer{background:#fff;color:var(--ink);border-radius:var(--r);padding:24px 26px;max-width:400px;box-shadow:0 14px 40px rgba(37,0,57,.18);border-top:5px solid var(--purple)}
+.offer .k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.offer h1{font-size:clamp(26px,2.2vw,34px);font-weight:800;margin-bottom:10px}
+.offer h1 span{color:var(--purple)}
+.offer p{margin:0 0 18px;color:var(--ink-2);font-size:14px}
+.offer .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.offer small{display:block;margin-top:14px;font-size:12px;color:var(--ink-2)}
+.tile.side{align-items:flex-end;padding:22px}
+.tile.side:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(37,0,57,.85))}
+.tile.side h2{color:#fff;font-size:24px;margin-bottom:4px}
+.tile.side p{margin:0 0 12px;font-size:14px;opacity:.95}
+.tile.side .go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:#fff;color:var(--purple-d);padding:8px 14px;border-radius:8px}
+.tile .flag2{position:absolute;top:16px;left:16px;background:var(--accent);color:var(--purple-d);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:5px}
+.subbanners{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--lilac);border-radius:var(--r);margin-top:16px;border:1px solid var(--line);overflow:hidden}
 .subbanners .sb+.sb{border-left:1px solid var(--line)}
-.sb{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 24px;transition:background .2s}
+.sb{display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 24px;transition:background .2s}
 .sb:hover{background:var(--lilac-2)}
 .sb svg{width:34px;height:34px;color:var(--purple)}
 .sb b{display:block;color:var(--purple-d);font-size:16px}
@@ -203,10 +211,14 @@ footer a:hover{color:#fff;text-decoration:underline}
  .uspbar span:not(:first-child){display:none}
  .uspbar .wrap{justify-content:center}
  .hicons a:not(.keep){display:none}
- .hero{align-items:flex-end;min-height:700px;background-position:65% top;background-size:auto 62%;background-repeat:no-repeat;background-color:var(--purple-d)}
- .hero:before{background:linear-gradient(180deg,rgba(37,0,57,0) 30%,rgba(37,0,57,.85) 55%,var(--purple-d) 64%)}
- .hero .wrap{padding-bottom:32px}
- .hero p{font-size:16px}
+ .pgrid{grid-template-columns:1fr 1fr;grid-template-rows:auto 220px;min-height:0}
+ .tile.main{grid-row:auto;grid-column:1/-1;padding:0;flex-direction:column;align-items:stretch}
+ .tile.main>img{position:static;height:230px;z-index:0}
+ .offer{max-width:none;border-radius:0;box-shadow:none;padding:22px 18px 24px}
+ .tile.side{padding:14px}
+ .tile.side h2{font-size:18px}
+ .tile.side p{display:none}
+ .tile.side .go{padding:6px 10px;font-size:12px}
  .subbanners .sb+.sb{border-left:0;border-top:1px solid var(--line)}
  .sb{justify-content:flex-start;padding:16px 4px}
  .subbanners,.pair,.advice,.revlist{grid-template-columns:1fr}
@@ -251,22 +263,29 @@ footer a:hover{color:#fff;text-decoration:underline}
  </div></nav>
 </header>
 
-<section class="hero" aria-label="Winter offer">
+<section class="hero" aria-label="Offers">
  <div class="wrap">
-  <div class="c">
-   <span class="k">Winter offer · in store now</span>
-   <h1>Free size upgrade. King size for the price of a Double.</h1>
-   <p>Choose from our range of beds and mattresses in store and go bigger for less. Ask our team which models are included.</p>
-   <div class="ctas"><a class="btn btn-w" href="#store">Book a showroom visit</a><a class="btn btn-o" href="#range">See the range</a></div>
-   <small>Offer available in store only. Selected ranges.</small>
+  <div class="pgrid">
+   <div class="tile main">
+    <img src="assets/hero-sealy.webp" alt="Sealy divan bed in a bright bedroom" style="object-position:20% center">
+    <div class="offer">
+     <span class="k">Winter offer · in store now</span>
+     <h1>Free size upgrade. <span>King size for the price of a Double.</span></h1>
+     <p>Choose from our range of beds and mattresses in store and go bigger for less. Ask our team which models are included.</p>
+     <div class="ctas"><a class="btn btn-p" href="#store">Book a showroom visit</a><a class="btn btn-ol" href="#range">See the range</a></div>
+     <small>Offer available in store only. Selected ranges.</small>
+    </div>
+   </div>
+   <a class="tile side" href="#range"><img src="assets/products/jade.jpg" alt=""><span class="flag2">New in</span><div><h2>The Ortho Collection</h2><p>Amber, Bronze and Jade, now in the showroom.</p><span class="go">Come and try them</span></div></a>
+   <a class="tile side" href="#store"><img src="assets/showroom.webp" alt="" style="object-position:40% center"><div><h2>Visit our new showroom</h2><p>Blackgate Lane Retail Park, Tarleton. Open Mon to Sat.</p><span class="go">Plan your visit</span></div></a>
   </div>
- </div>
-</section>
-<div class="subbar"><div class="wrap subbanners">
+  <div class="subbanners">
 <a class="sb" href="#store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg><div><b>Book a free appointment</b><span>One-to-one time with a sleep specialist</span></div></a>
    <a class="sb" href="#comfort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6M2 18h20M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M2 18v2M22 18v2"/></svg><div><b>Find your comfort</b><span>Soft, medium, firm or extra firm</span></div></a>
    <a class="sb" href="#cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg><div><b>Clearance bargains</b><span>Ex-display beds at reduced prices</span></div></a>
-</div></div>
+  </div>
+ </div>
+</section>
 
 <section id="cat">
  <div class="wrap">
@@ -312,7 +331,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <section style="padding-top:0">
  <div class="wrap pair">
-  <a class="promo" href="#range"><img src="assets/products/amber.jpg" alt=""><div class="c"><h3>The Ortho Collection</h3><p>Amber, Bronze and Jade: supportive ortho beds, new to the showroom.</p><span class="btn btn-w">Come and try them</span></div></a>
+  <a class="promo" href="#range"><img src="assets/products/amber.jpg" alt=""><div class="c"><h3>Divan beds</h3><p>Divan sets with headboard and storage options, ready to try in store.</p><span class="btn btn-w">See divan beds</span></div></a>
   <a class="promo" href="#range"><img src="assets/products/alberta.webp" alt=""><div class="c"><h3>Solid oak bed frames</h3><p>Alberta, Denver and more, from £599.</p><span class="btn btn-w">See bed frames</span></div></a>
  </div>
 </section>
