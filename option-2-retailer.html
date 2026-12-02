@@ -31,20 +31,21 @@ svg.i{width:20px;height:20px;flex:none}
 
 /* header */
 header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(--line)}
-.hdr{display:flex;align-items:center;gap:24px;min-height:78px}
-.hdr .logo img{height:52px;width:auto}
-.searchbar{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;height:46px;border:2px solid var(--line);border-radius:999px;padding:0 18px;color:var(--ink-2)}
+.hdr{display:flex;align-items:center;gap:36px;min-height:104px}
+.hdr .logo{flex:none}
+.hdr .logo img{height:76px;width:auto}
+.searchbar{flex:1;max-width:none;display:flex;align-items:center;gap:10px;height:46px;border:2px solid var(--line);border-radius:999px;padding:0 18px;color:var(--ink-2)}
 .searchbar svg{width:18px;height:18px}
 .hicons{display:flex;gap:22px;margin-left:auto}
 .hicons a{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:600;color:var(--purple-d);gap:2px}
 .hicons svg{width:24px;height:24px;color:var(--purple)}
 nav.cats{border-top:1px solid var(--line)}
-nav.cats .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav.cats a{padding:13px 16px;font-weight:700;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent;color:var(--purple-d)}
+nav.cats .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;justify-content:space-between;align-items:center}
+nav.cats a{padding:15px 14px;font-weight:700;font-size:15.5px;white-space:nowrap;border-bottom:3px solid transparent;color:var(--purple-d)}
 nav.cats a:hover{border-color:var(--purple);color:var(--purple)}
 nav.cats a.sale{color:#b0125b}
-nav.cats a.store{margin:6px 0 6px auto;padding:7px 16px;color:#fff;background:var(--purple);border-radius:8px;border:0;align-self:center}
-nav.cats a.store:hover{background:var(--purple-d);color:#fff}
+nav.cats a.vbtn{flex:none;margin:6px 0;padding:9px 20px;color:#fff;background:var(--purple);border-radius:8px;border:0;align-self:center}
+nav.cats a.vbtn:hover{background:var(--purple-d);color:#fff}
 
 /* hero: retailer promo grid */
 .hero{padding:16px 0 0}
@@ -194,9 +195,20 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 @media(min-width:1600px){
  .rail{grid-auto-columns:calc((100% - 80px)/5)}
- .searchbar{max-width:720px}
+}
+@media(max-width:1360px){
+ nav.cats a{padding:15px 9px;font-size:14.5px}
+ nav.cats a.vbtn{padding:9px 16px}
+}
+@media(max-width:1180px){
+ nav.cats a{padding:15px 7px;font-size:14px}
 }
 @media(max-width:1080px){
+ nav.cats .wrap{justify-content:flex-start}
+ nav.cats a{font-size:14px;padding:13px 14px}
+ nav.cats a.vbtn{margin-left:auto}
+ .hdr{min-height:84px;gap:20px}
+ .hdr .logo img{height:58px}
  .searchbar{display:none}
  .catgrid{grid-template-columns:repeat(3,1fr)}
  .comfort{grid-template-columns:repeat(2,1fr)}
@@ -208,6 +220,8 @@ footer a:hover{color:#fff;text-decoration:underline}
  .trust .wrap{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
+ .hdr{min-height:72px}
+ .hdr .logo img{height:50px}
  .uspbar span:not(:first-child){display:none}
  .uspbar .wrap{justify-content:center}
  .hicons a:not(.keep){display:none}
@@ -260,7 +274,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   </div>
  </div>
  <nav class="cats" aria-label="Categories"><div class="wrap">
-  <a href="#cat">Mattresses</a><a href="#cat">Beds</a><a href="#cat">Bed Frames</a><a href="#cat">Headboards</a><a href="#cat">Full Sets</a><a href="#cat">Pillows &amp; Accessories</a><a href="#brands">Brands</a><a href="#advice">Sleep Advice</a><a class="sale" href="#cat">Clearance</a><a class="store" href="#store">Visit the showroom</a>
+  <a href="#cat">Mattresses</a><a href="#cat">Beds</a><a href="#cat">Bed Frames</a><a href="#cat">Headboards</a><a href="#cat">Full Sets</a><a href="#cat">Pillows &amp; Accessories</a><a href="#brands">Brands</a><a href="#advice">Sleep Advice</a><a class="sale" href="#cat">Clearance</a><a class="vbtn" href="#store">Visit the showroom</a>
  </div></nav>
 </header>
 
